@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Filme {
+  id      Int    @id @default(autoincrement())
+  nome    String @db.VarChar(255)
+  ano     Int
+  genero  String @db.VarChar(100)
+  duracao Int
+
+  @@map("filme")
+}
